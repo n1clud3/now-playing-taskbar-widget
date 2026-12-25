@@ -2,7 +2,7 @@ using System.Diagnostics;
 using System.Runtime.InteropServices;
 using System.Text;
 
-namespace FoobarTaskbar;
+namespace NowPlayingWidget;
 
 /// <summary>Brings the window of the player behind a track to the front.</summary>
 internal static class PlayerWindow

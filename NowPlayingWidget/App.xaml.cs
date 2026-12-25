@@ -1,6 +1,6 @@
 using System.Windows;
 
-namespace FoobarTaskbar;
+namespace NowPlayingWidget;
 
 public partial class App : Application
 {
@@ -9,7 +9,7 @@ public partial class App : Application
     protected override void OnStartup(StartupEventArgs e)
     {
         base.OnStartup(e);
-        _single = new Mutex(true, "FoobarTaskbar.SingleInstance", out bool first);
+        _single = new Mutex(true, "NowPlayingWidget.SingleInstance", out bool first);
         if (!first) { Shutdown(); return; }
         Autostart.RefreshPath();
         new WidgetWindow().Start();

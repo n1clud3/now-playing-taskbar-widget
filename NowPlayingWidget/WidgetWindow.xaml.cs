@@ -8,7 +8,7 @@ using System.Windows.Media;
 using System.Windows.Threading;
 using Microsoft.Win32;
 
-namespace FoobarTaskbar;
+namespace NowPlayingWidget;
 
 public partial class WidgetWindow : Window
 {

@@ -2,7 +2,7 @@ using System.Runtime.InteropServices;
 using System.Text;
 using System.Windows.Automation;
 
-namespace FoobarTaskbar;
+namespace NowPlayingWidget;
 
 /// <summary>Where the primary taskbar is and how much of it is free. All values are physical pixels.</summary>
 internal static class Taskbar

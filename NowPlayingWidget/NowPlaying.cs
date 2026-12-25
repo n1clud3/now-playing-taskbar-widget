@@ -6,7 +6,7 @@ using Session = Windows.Media.Control.GlobalSystemMediaTransportControlsSession;
 using Manager = Windows.Media.Control.GlobalSystemMediaTransportControlsSessionManager;
 using Status = Windows.Media.Control.GlobalSystemMediaTransportControlsSessionPlaybackStatus;
 
-namespace FoobarTaskbar;
+namespace NowPlayingWidget;
 
 /// <param name="Source">App id of the player, e.g. "foobar2000.exe" or "Chrome".</param>
 internal sealed record Track(string Source, string Title, string Artist, string Album, bool Playing, ImageSource? Art);
