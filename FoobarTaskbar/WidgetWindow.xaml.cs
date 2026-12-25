@@ -1,4 +1,3 @@
-using System.Diagnostics;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Controls.Primitives;
@@ -34,7 +33,7 @@ public partial class WidgetWindow : Window
 
         Root.MouseEnter += (_, _) => Root.Background = Hover;
         Root.MouseLeave += (_, _) => Root.Background = Idle;
-        Root.MouseLeftButtonUp += (_, _) => ShowFoobar();
+        Root.MouseLeftButtonUp += (_, _) => ShowPlayer();
         ArtBox.MouseEnter += (_, _) => PlayOverlay.Visibility = Visibility.Visible;
         ArtBox.MouseLeave += (_, _) => PlayOverlay.Visibility = Visibility.Collapsed;
         ArtBox.MouseLeftButtonUp += (_, e) => { e.Handled = true; _ = _player.PlayPause(); };
@@ -147,17 +146,9 @@ public partial class WidgetWindow : Window
         TextElement.SetForeground(Root, light ? Brushes.Black : Brushes.White);
     }
 
-    private static void ShowFoobar()
+    private void ShowPlayer()
     {
-        try
-        {
-            var running = Process.GetProcessesByName("foobar2000").FirstOrDefault();
-            if (running?.MainModule?.FileName is { } exe) Process.Start(exe, "/show");
-        }
-        catch (Exception)
-        {
-            // foobar2000 closed, or runs elevated and cannot be reached.
-        }
+        if (_track is { } t) PlayerWindow.Show(t);
     }
 
     private void OpenMenu()
@@ -173,7 +164,7 @@ public partial class WidgetWindow : Window
         Add("Next", () => _ = _player.Next());
         Add("Previous", () => _ = _player.Previous());
         menu.Items.Add(new Separator());
-        Add("Show foobar2000", ShowFoobar);
+        Add("Show player", ShowPlayer);
         Add("Start with Windows", () => Autostart.Enabled = !Autostart.Enabled, Autostart.Enabled);
         menu.Items.Add(new Separator());
         Add("Exit", () => Application.Current.Shutdown());
